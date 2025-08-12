@@ -1,6 +1,7 @@
 import logger from "../../common/logger";
 import { insertEvent } from "./event.repository";
 import { ChainEvent } from "./types";
+import { evaluateEvent } from "../decisions/decision.service";
 
 export async function handleEvent(event: ChainEvent) {
   if (!event.txHash || event.logIndex === undefined) {
@@ -36,4 +37,6 @@ export async function handleEvent(event: ChainEvent) {
     },
     "event stored",
   );
+
+  await evaluateEvent(savedEvent.id);
 }

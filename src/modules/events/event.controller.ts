@@ -9,8 +9,12 @@ export async function ingestEventController(req: Request, res: Response) {
     await handleEvent(event);
     res.json({ status: "ok" });
   } catch (error) {
-    logger.error({ error }, "event ingestion failed");
-
-    res.status(500).json({ error: "event processing failed" });
+    logger.error(
+      {
+        message: error instanceof Error ? error.message : error,
+        stack: error instanceof Error ? error.stack : undefined,
+      },
+      "event ingestion failed",
+    );
   }
 }
