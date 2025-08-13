@@ -7,8 +7,11 @@ export function registerEvaluationHandler(fn: EvaluationHandler) {
 }
 
 export async function dispatchEvaluation(eventId: string) {
-    if(!handler) return
-
+    if(!handler) {
+        console.log("NO HANDLER REGISTERED")
+        return
+    }
+    console.log("DISPATCHIN EVENT", eventId)
     setImmediate(()=>{
         handler!(eventId).catch(console.error)
     })

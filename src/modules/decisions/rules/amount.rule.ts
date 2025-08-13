@@ -4,7 +4,7 @@ import { ChainEvent } from "../../events/types";
 export const amountRule: Rule = {
   name: "amountRule",
   async evaluate(event: ChainEvent) {
-    const rawAmount = event.payload?.amountRule;
+    const rawAmount = event.payload?.amount;
     const amount = Number(rawAmount);
 
     if (!amount || isNaN(amount)) {
