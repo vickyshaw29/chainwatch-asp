@@ -2,6 +2,7 @@ import logger from "../../common/logger";
 import { findEventById } from "../events/event.read.repository";
 import { insertDecision } from "./decision.repository";
 import { Decision } from "./types";
+import { registerEvaluationHandler } from "../../common/evaluation.dispatcher"
 
 export async function evaluateEvent(eventId: string) {
   if (!eventId) {
@@ -35,3 +36,8 @@ export async function evaluateEvent(eventId: string) {
 
   return savedDecision;
 }
+
+
+registerEvaluationHandler(async (eventId: string) => {
+  await evaluateEvent(eventId)
+})
