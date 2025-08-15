@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { blockAddressController } from "./admin.controller";
+import { blockAddressController } from "../controllers/admin.controller";
 
 const router = Router()
 

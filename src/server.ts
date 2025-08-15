@@ -1,7 +1,7 @@
 import app from "./app";
 import logger from "./common/logger";
 import pool from "./database/db";
-import "./modules/decisions/decision.service"
+import "./modules/decisions/services/decision.service"
 
 
 const PORT = 3000;

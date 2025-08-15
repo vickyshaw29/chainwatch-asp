@@ -1,5 +1,5 @@
-import pool from "../../database/db"
-import { Decision, DecisionRow } from "./types"
+import pool from "../../../database/db"
+import { Decision, DecisionRow } from "../types"
 
 export async function insertDecision(
   decision: Decision

@@ -1,5 +1,5 @@
-import logger from "../../common/logger";
-import { insertBlockedAddresses } from "./admin.repository";
+import logger from "../../../common/logger";
+import { insertBlockedAddresses } from "../repositories/admin.repository";
 
 export async function blockAddress(address: string) {
   if (!address || typeof address !== "string") {

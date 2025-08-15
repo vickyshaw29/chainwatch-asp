@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { blockAddress } from "./admin.service"
-import logger from "../../common/logger";
+import { blockAddress } from "../services/admin.service";
+import logger from "../../../common/logger";
 
 
 export async function blockAddressController (req: Request, res:Response){

@@ -1,9 +1,9 @@
-import logger from "../../common/logger";
-import { findEventById } from "../events/event.read.repository";
-import { insertDecision } from "./decision.repository";
-import { Decision } from "./types";
-import { registerEvaluationHandler } from "../../common/evaluation.dispatcher";
-import { runRules } from "./rule.engine";
+import logger from "../../../common/logger";
+import { findEventById } from "../../events/event.read.repository";
+import { insertDecision } from "../repositories/decision.repository";
+import { Decision } from "../types";
+import { registerEvaluationHandler } from "../../../common/evaluation.dispatcher";
+import { runRules } from "../controllers/rule.engine";
 
 export async function evaluateEvent(eventId: string) {
   if (!eventId) {
